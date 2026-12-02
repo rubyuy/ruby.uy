@@ -43,7 +43,29 @@
   var icsLink = root.querySelector('[data-cal-ics]');
   if (icsLink) {
     function escapeIcs(value) {
-      return String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+      return String(value).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+    }
+
+    function octets(str) {
+      return unescape(encodeURIComponent(str)).length;
+    }
+
+    // RFC 5545: a content line SHOULD NOT exceed 75 octets. Fold longer
+    // lines with CRLF + a single leading space, counting UTF-8 octets.
+    function fold(line) {
+      if (octets(line) <= 75) return line;
+      var out = '';
+      var chunk = '';
+      for (var i = 0; i < line.length; i++) {
+        var ch = line[i];
+        if (octets(chunk + ch) > 74) {
+          out += (out ? '\r\n ' : '') + chunk;
+          chunk = ch;
+        } else {
+          chunk += ch;
+        }
+      }
+      return out + (out ? '\r\n ' : '') + chunk;
     }
 
     var ics = [
@@ -61,9 +83,16 @@
       'DESCRIPTION:' + escapeIcs(details),
       'END:VEVENT',
       'END:VCALENDAR'
-    ].join('\r\n');
+    ].map(fold).join('\r\n');
 
     var blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    icsLink.href = URL.createObjectURL(blob);
+
+    // Mint the object URL on demand and revoke it once the download has
+    // started, so it does not linger for the life of the page.
+    icsLink.addEventListener('click', function () {
+      var url = URL.createObjectURL(blob);
+      icsLink.href = url;
+      setTimeout(function () { URL.revokeObjectURL(url); }, 0);
+    });
   }
 })();
