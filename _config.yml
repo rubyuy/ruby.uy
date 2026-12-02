@@ -46,6 +46,7 @@ defaults:
       title: "Comunidad Ruby Uruguay: Meetups y Charlas de Ruby on Rails"
       page_scripts:
         - next_meetup_callout
+        - add_to_calendar
         - sponsors
   - scope:
       path: "talks.html"

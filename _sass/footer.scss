@@ -1,7 +1,7 @@
 footer {
   border-top: 2px solid black;
   padding: 6rem 3rem;
-  background-color: #F6EEEC;
+  background-color: var(--cream);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -13,7 +13,7 @@ footer {
   }
 
   a, a:active, a:hover, a:focus {
-    color: #2E2E2E;
+    color: var(--ink);
     text-decoration: none;
   }
 

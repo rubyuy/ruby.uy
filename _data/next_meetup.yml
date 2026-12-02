@@ -2,6 +2,10 @@ show: true
 date: Jueves 19 de Noviembre
 date_iso: "2026-11-19"
 time: 19 hs
+# Machine-readable start/duration for the add-to-calendar buttons.
+# Uruguay has no DST, so the offset is a fixed -03:00.
+time_iso: "19:00"
+duration_min: 120
 host: rootstrap
 location: Juncal 1327 (Edificio Ciudadela - Entrepiso)
 # Use the following format for talks

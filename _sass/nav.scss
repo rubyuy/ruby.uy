@@ -30,7 +30,7 @@
 
 .skip-link {
   background: var(--amber);
-  color: var(--ink);
+  color: var(--ink-fixed);
   font: 700 var(--text-xs) var(--font-display);
   left: 1rem;
   letter-spacing: 0.08em;
@@ -49,6 +49,7 @@
 // --- Brand -----------------------------------------------------------------
 
 .site-nav__brand {
+  margin-right: auto;
   align-items: center;
   display: inline-flex;
   gap: 0.7rem;
@@ -137,7 +138,7 @@
   border: 2px solid var(--ink);
   border-radius: var(--radius-pill);
   box-shadow: 3px 3px 0 var(--ink);
-  color: var(--ink);
+  color: var(--ink-fixed);
   display: inline-flex;
   flex: none;
   font: 700 var(--text-xs)/1 var(--font-display);
@@ -274,4 +275,33 @@
 @media (max-width: 420px) {
   .site-nav__wordmark { font-size: var(--text-sm); }
   .site-nav__toggle-label { display: none; }
+}
+
+// Theme toggle — sits in the blue bar, so the icon rides on white.
+.site-nav__theme {
+  align-items: center;
+  background: transparent;
+  border: 2px solid var(--white);
+  border-radius: var(--radius-pill);
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  height: 38px;
+  justify-content: center;
+  order: 2;
+  padding: 0;
+  transition: background var(--dur-1) ease, transform var(--dur-1) ease;
+  width: 38px;
+
+  &:hover { background: rgba(255, 255, 255, 0.16); }
+  &:active { transform: scale(0.94); }
+}
+
+.site-nav__theme-icon { display: none; }
+.site-nav__theme-icon--moon { display: block; }
+
+html[data-theme='dark'] {
+  .site-nav__theme-icon--moon { display: none; }
+  .site-nav__theme-icon--sun { display: block; }
 }

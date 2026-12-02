@@ -10,7 +10,7 @@
     align-items: center;
     gap: 3rem;
     border-top: 2px solid black;
-    background-color: #F6EEEC;
+    background-color: var(--cream);
 
     &.infinite-horizontal-animation {
       animation: marquee-x 26s linear infinite;

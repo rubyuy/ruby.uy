@@ -17,8 +17,21 @@
   --red: #F83E3E;
   --white: #ffffff;
 
+  // --ink-fixed stays dark in both themes; use it for text that sits on
+  // amber fills (CTA, skip link, selection). --surface is the card fill.
+  --ink-fixed: #2E2E2E;
+  --surface: var(--white);
+
+  // Accent-as-text tokens. On a dark surface the solid blue/teal fills drop
+  // below the AA 4.5:1 text threshold, so dark mode brightens them. Fills
+  // (backgrounds, borders, shadows) keep using --blue / --teal.
+  --blue-ink: var(--blue);
+  --teal-ink: var(--teal);
+
+  --ink-85: rgba(46, 46, 46, 0.85);
   --ink-70: rgba(46, 46, 46, 0.7);
-  --ink-50: rgba(46, 46, 46, 0.5);
+  // 0.68 keeps secondary text (meta, subtitles) at AA 4.5:1 on cream and white.
+  --ink-50: rgba(46, 46, 46, 0.68);
   --ink-12: rgba(46, 46, 46, 0.12);
   --ink-08: rgba(46, 46, 46, 0.08);
 
@@ -72,4 +85,31 @@
   // Leading — tuned to the role, not one universal ratio.
   --leading-tight: 0.96;
   --leading-body: 1.6;
+
+  color-scheme: light;
+}
+
+// ============================================================
+// Dark theme — flips the neutral surfaces only. The accent world
+// (blue, amber, teal, red) stays put, so offset-block shadows and
+// on-accent text keep their meaning. --ink becomes the light
+// foreground; --ink-fixed stays dark for text on amber.
+// ============================================================
+html[data-theme='dark'] {
+  --cream: #12161F;
+  --cream-deep: #1A1F2B;
+  --surface: #1F2534;
+  --ink: #F3ECE9;
+
+  --ink-85: rgba(243, 236, 233, 0.9);
+  --ink-70: rgba(243, 236, 233, 0.72);
+  --ink-50: rgba(243, 236, 233, 0.52);
+  --ink-12: rgba(243, 236, 233, 0.16);
+  --ink-08: rgba(243, 236, 233, 0.1);
+
+  // Brightened so blue/teal text clears 4.5:1 on both dark surfaces.
+  --blue-ink: #7AA0F0;
+  --teal-ink: #73BDB5;
+
+  color-scheme: dark;
 }

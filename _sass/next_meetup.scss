@@ -15,6 +15,7 @@
       margin: 0;
 
       &__title {
+        color: var(--ink-fixed);
         font-size: var(--text-3xl);
 
         @media (max-width: 992px) {
@@ -42,7 +43,7 @@
   > article {
     display: flex;
     padding: 5rem 3rem;
-    background-color: #F6EEEC;
+    background-color: var(--cream);
     justify-content: center;
 
     @media (max-width: 1300px) {
@@ -73,7 +74,7 @@
 
       h2 {
         font-weight: 700;
-        color: #3967D1;
+        color: var(--blue-ink);
         font-size: var(--text-3xl);
       }
 
@@ -128,7 +129,8 @@
           padding: 1rem;
           position: relative;
           width: 340px;
-          background-color: #FFC24D;
+          background-color: var(--amber);
+          color: var(--ink-fixed);
           height: 150px;
           margin-top: -75px;
           z-index: 1;
@@ -143,5 +145,36 @@
         }
       }
     }
+  }
+}
+
+.next-meetup__calendar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.next-meetup__cal-btn {
+  background: var(--amber);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-xs);
+  color: var(--ink-fixed);
+  font: 700 var(--text-xs) var(--font-display);
+  letter-spacing: 0.06em;
+  padding: 0.7rem 1.1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform var(--dur-1) ease, box-shadow var(--dur-1) ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-sm);
+  }
+
+  &--ghost {
+    background: var(--cream);
+    color: var(--ink);
   }
 }

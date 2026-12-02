@@ -3,6 +3,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="view-transition" content="same-origin" />
   <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var dark = saved ? saved === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+      } catch (e) {}
+    })();
     document.documentElement.classList.add('js');
     // Safety net: if motion.js never loads, show every [data-reveal] block on load.
     window.addEventListener('load', function () {
@@ -24,6 +33,7 @@
 
   <link rel="stylesheet" href="{{ "styles" | css_asset | buster }}">
   <script defer src="{{ "application" | js_asset | buster }}"></script>
+  <script defer src="{{ "theme" | js_asset | buster }}"></script>
   <script defer src="{{ "nav" | js_asset | buster }}"></script>
   <script defer src="{{ "motion" | js_asset | buster }}"></script>
   {% for script_name in page.page_scripts %}

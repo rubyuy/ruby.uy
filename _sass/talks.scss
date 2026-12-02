@@ -7,7 +7,7 @@
 
   .talks-year {
     border-bottom: 2px solid var(--blue);
-    color: var(--blue);
+    color: var(--blue-ink);
     font-size: var(--text-3xl);
     font-weight: 700;
     margin: 2.75rem 0 1.5rem;
@@ -26,7 +26,7 @@
     background-color: var(--cream);
     border: 3px solid var(--ink);
     box-shadow: var(--shadow-blue);
-    color: var(--blue);
+    color: var(--blue-ink);
     font: 700 var(--text-md) var(--font-display);
     letter-spacing: 0.05em;
     padding: 1rem 1.25rem;
@@ -35,7 +35,7 @@
     width: 100%;
 
     &::placeholder {
-      color: var(--blue);
+      color: var(--blue-ink);
       opacity: 0.5;
     }
 
@@ -47,7 +47,7 @@
   }
 
   .talk {
-    background: var(--white);
+    background: var(--surface);
     border: 2px solid var(--ink);
     box-shadow: var(--shadow-sm);
     margin: 0 0 0.9rem;
@@ -76,7 +76,7 @@
 
       &:hover,
       &:focus-visible {
-        color: var(--blue);
+        color: var(--blue-ink);
         text-decoration: underline;
         text-underline-offset: 4px;
       }
@@ -127,6 +127,6 @@
   }
 
   .talk__meta-host {
-    color: var(--teal);
+    color: var(--teal-ink);
   }
 }
