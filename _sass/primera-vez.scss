@@ -19,7 +19,7 @@
 }
 
 .pv-title {
-  color: var(--blue);
+  color: var(--blue-ink);
   font: 700 var(--text-title)/1.05 var(--font-display);
   letter-spacing: 0.01em;
   margin-bottom: 0.5rem;
@@ -40,7 +40,7 @@
 }
 
 .pv-faq__item {
-  background: var(--white);
+  background: var(--surface);
   border: 2px solid var(--ink);
   box-shadow: var(--shadow-sm);
   transition:
@@ -58,7 +58,7 @@
 
 .pv-faq__q {
   align-items: center;
-  color: var(--blue);
+  color: var(--blue-ink);
   cursor: pointer;
   display: flex;
   font: 700 var(--text-sm) var(--font-display);

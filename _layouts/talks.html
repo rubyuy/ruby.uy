@@ -12,6 +12,10 @@
           <p class="talks-subtitle">Todas las charlas que pasaron por la comunidad, buscables por título, speaker o tema.</p>
 
           <input type="search" id="talks-search" class="talks-search" placeholder="Buscar charla o speaker..." autocomplete="off">
+          <label class="talks-filter">
+            <input type="checkbox" id="talks-video-only" class="talks-filter__input">
+            <span class="talks-filter__label">Solo con video</span>
+          </label>
           <p class="talks-count" data-talks-count aria-live="polite"></p>
         </section>
 
@@ -37,11 +41,14 @@
 
               {% capture search_text %}{{ talk.title }} {{ meetup.title }} {{ speakers | join: ' ' }} {{ talk.description }}{% endcapture %}
 
-              <article class="talk" data-search="{{ search_text | downcase | strip_html | strip_newlines }}" data-reveal>
+              <article class="talk" data-search="{{ search_text | downcase | strip_html | strip_newlines }}"{% if talk.recording %} data-has-video="true"{% endif %} data-reveal>
                 <h4 class="talk__title" id="{{ talk.title | slugify }}">
                   <a href="{{ meetup.url }}#{{ talk.title | slugify }}">
                     <span class="talk-title">{{ talk.title }}</span>
                   </a>
+                  {% if talk.recording %}
+                    <span class="talk__video-badge" title="Charla con video">▶ Video</span>
+                  {% endif %}
                 </h4>
 
                 <ul class="talk__speakers">

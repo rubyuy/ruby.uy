@@ -35,6 +35,21 @@
             </li>
           {% endif %}
         </ul>
+
+        <div class="next-meetup__calendar"
+             data-add-to-calendar
+             data-cal-title="Ruby UY Meetup — {{ host.name | default: next_meetup.host }}"
+             data-cal-start="{{ next_meetup.date_iso }}T{{ next_meetup.time_iso | default: '19:00' }}:00-03:00"
+             data-cal-duration="{{ next_meetup.duration_min | default: 120 }}"
+             data-cal-location="{{ host.name }} — {{ host.address | default: next_meetup.location }}"
+             data-cal-details="Meetup de la comunidad Ruby UY. Más info: {{ site.url }}/">
+          <a class="next-meetup__cal-btn" data-cal-google href="#" target="_blank" rel="noopener noreferrer">
+            Agregar a Google Calendar
+          </a>
+          <a class="next-meetup__cal-btn next-meetup__cal-btn--ghost" data-cal-ics href="#" download="ruby-uy-meetup.ics">
+            Descargar .ics
+          </a>
+        </div>
       </div>
       <ul class="next-meetup__speakers" aria-label="Next Meetup Speakers">
         {% for talk in next_meetup.talks %}

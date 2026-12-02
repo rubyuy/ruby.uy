@@ -1,11 +1,5 @@
-$vm-blue: #3967D1;
-$vm-yellow: #FFC24D;
-$vm-cream: #F3EEED;
-$vm-ink: #2E2E2E;
-$vm-green: #397E78;
-$vm-red: #E63946;
-$vm-white: #ffffff;
-
+// Colors are theme tokens from tokens.scss (var(--blue) etc.); the dark
+// theme flips the neutrals there. Only non-color locals remain here.
 $vm-container: 1600px;
 $vm-pad-x: 4rem;
 
@@ -67,8 +61,8 @@ $vm-pad-x: 4rem;
 }
 
 #view-meetup {
-  background: $vm-cream;
-  color: $vm-ink;
+  background: var(--cream);
+  color: var(--ink);
   font-family: var(--font-display);
   width: 100%;
 }
@@ -78,8 +72,8 @@ $vm-pad-x: 4rem;
 // ============================================================
 
 .view-meetup__breadcrumb {
-  background: $vm-blue;
-  color: $vm-white;
+  background: var(--blue);
+  color: var(--white);
   width: 100%;
 
   .breadcrumb__inner {
@@ -108,22 +102,22 @@ $vm-pad-x: 4rem;
   }
 
   .breadcrumb__trail a {
-    color: $vm-white;
+    color: var(--white);
     text-decoration: none;
 
     &:hover {
-      color: $vm-white;
+      color: var(--white);
       text-decoration: underline;
       text-underline-offset: 3px;
     }
   }
 
   .breadcrumb__trail span[aria-hidden] {
-    color: rgba($vm-white, 0.55);
+    color: rgba(255, 255, 255, 0.95);
   }
 
   .breadcrumb__current {
-    color: $vm-white;
+    color: var(--white);
     opacity: 0.75;
   }
 
@@ -144,11 +138,11 @@ $vm-pad-x: 4rem;
 // ============================================================
 
 .view-meetup__hero {
-  background: $vm-cream;
+  background: var(--cream);
   width: 100%;
 
   .hero__inner {
-    border-bottom: 3px solid $vm-ink;
+    border-bottom: 3px solid var(--ink);
     display: grid;
     gap: 2.5rem;
     grid-template-columns: 1fr;
@@ -174,11 +168,11 @@ $vm-pad-x: 4rem;
 
   .date-badge {
     align-items: center;
-    background: $vm-cream;
-    border: 2.5px solid $vm-blue;
+    background: var(--cream);
+    border: 2.5px solid var(--blue);
     border-radius: 12px;
-    box-shadow: 4px 4px 0 $vm-ink;
-    color: $vm-blue;
+    box-shadow: 4px 4px 0 var(--ink);
+    color: var(--blue-ink);
     display: flex;
     flex: 0 0 auto;
     flex-direction: column;
@@ -220,9 +214,9 @@ $vm-pad-x: 4rem;
   .hero__pill {
     align-items: center;
     background: transparent;
-    border: 1.5px solid rgba($vm-blue, 0.75);
+    border: 1.5px solid rgba(57, 103, 209, 0.75);
     border-radius: 10px;
-    color: $vm-blue;
+    color: var(--blue-ink);
     display: inline-flex;
     font-size: var(--text-xs);
     font-weight: 700;
@@ -235,7 +229,7 @@ $vm-pad-x: 4rem;
   }
 
   .hero__title {
-    color: $vm-blue;
+    color: var(--blue-ink);
     font-size: var(--text-title-lg);
     font-weight: 700;
     letter-spacing: -0.018em;
@@ -248,7 +242,7 @@ $vm-pad-x: 4rem;
   }
 
   .hero__description {
-    color: rgba($vm-ink, 0.82);
+    color: var(--ink-85);
     font-family: var(--font-body);
     font-size: var(--text-lg);
     line-height: var(--leading-body);
@@ -289,7 +283,7 @@ $vm-pad-x: 4rem;
 // ============================================================
 
 .view-meetup__grid-section {
-  background: $vm-cream;
+  background: var(--cream);
   width: 100%;
 
   .grid-section__inner {
@@ -339,8 +333,8 @@ $vm-pad-x: 4rem;
 // ============================================================
 
 .card {
-  background: $vm-white;
-  border: 3px solid $vm-blue;
+  background: var(--surface);
+  border: 3px solid var(--blue);
   border-radius: 16px;
   display: flex;
   flex-direction: column;
@@ -351,15 +345,15 @@ $vm-pad-x: 4rem;
     transform var(--dur-2) var(--ease-out-expo);
 
   &:hover {
-    box-shadow: 6px 6px 0 rgba($vm-blue, 0.9);
+    box-shadow: 6px 6px 0 rgba(57, 103, 209, 0.9);
     transform: translate(-2px, -2px);
   }
 
   .card__label {
     align-items: center;
-    background: $vm-green;
+    background: var(--teal);
     border-radius: 10px;
-    color: $vm-white;
+    color: var(--white);
     display: inline-flex;
     font-size: var(--text-2xs);
     font-weight: 700;
@@ -374,11 +368,11 @@ $vm-pad-x: 4rem;
     z-index: 1;
 
     &--speakers {
-      background: $vm-blue;
+      background: var(--blue);
     }
 
     &--charla {
-      background: $vm-red;
+      background: var(--red);
     }
   }
 
@@ -414,7 +408,7 @@ $vm-pad-x: 4rem;
 
   .host-card__logo-tile {
     align-items: center;
-    background: #F7F4F2;
+    background: var(--cream);
     border-radius: 10px;
     display: flex;
     flex: 0 0 auto;
@@ -439,7 +433,7 @@ $vm-pad-x: 4rem;
   }
 
   .host-card__name {
-    color: $vm-ink;
+    color: var(--ink);
     font-size: var(--text-3xl);
     font-weight: 700;
     letter-spacing: 0.015em;
@@ -449,7 +443,7 @@ $vm-pad-x: 4rem;
   }
 
   .host-card__description {
-    color: rgba($vm-ink, 0.72);
+    color: var(--ink-70);
     font-family: var(--font-body);
     font-size: var(--text-md);
     line-height: var(--leading-body);
@@ -459,7 +453,7 @@ $vm-pad-x: 4rem;
 
   .host-card__link {
     align-items: baseline;
-    color: $vm-blue;
+    color: var(--blue-ink);
     display: inline-flex;
     font-family: var(--font-body);
     font-size: var(--text-sm);
@@ -521,7 +515,7 @@ $vm-pad-x: 4rem;
     padding: 0.375rem 0;
 
     & + .speaker {
-      border-top: 1px solid rgba($vm-ink, 0.1);
+      border-top: 1px solid var(--ink-12);
     }
 
     &:first-child {
@@ -530,7 +524,7 @@ $vm-pad-x: 4rem;
   }
 
   .speaker__avatar {
-    background: $vm-cream;
+    background: var(--cream);
     border-radius: 50%;
     flex: 0 0 auto;
     height: 92px;
@@ -540,7 +534,7 @@ $vm-pad-x: 4rem;
 
   .speaker__avatar--placeholder {
     align-items: center;
-    color: rgba($vm-ink, 0.55);
+    color: var(--ink-50);
     display: flex;
     font-family: var(--font-display);
     font-size: var(--text-2xl);
@@ -557,7 +551,7 @@ $vm-pad-x: 4rem;
   }
 
   .speaker__name {
-    color: $vm-blue;
+    color: var(--blue-ink);
     font-size: var(--text-xl);
     font-weight: 700;
     letter-spacing: 0.015em;
@@ -567,7 +561,7 @@ $vm-pad-x: 4rem;
   }
 
   .speaker__role {
-    color: rgba($vm-ink, 0.7);
+    color: var(--ink-70);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     line-height: 1.45;
@@ -584,7 +578,7 @@ $vm-pad-x: 4rem;
 
     a {
       align-items: baseline;
-      color: $vm-blue;
+      color: var(--blue-ink);
       display: inline-flex;
       font-family: var(--font-body);
       font-size: var(--text-sm);
@@ -622,7 +616,7 @@ $vm-pad-x: 4rem;
   }
 
   .charla-destacada__counter {
-    color: $vm-blue;
+    color: var(--blue-ink);
     font-size: var(--text-sm);
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -674,7 +668,7 @@ $vm-pad-x: 4rem;
     text-wrap: balance;
 
     a {
-      color: $vm-blue;
+      color: var(--blue-ink);
       text-decoration: none;
 
       &:hover,
@@ -686,7 +680,7 @@ $vm-pad-x: 4rem;
 
   .slide__speakers {
     align-items: center;
-    color: rgba($vm-ink, 0.7);
+    color: var(--ink-70);
     display: flex;
     flex-wrap: wrap;
     font-family: var(--font-body);
@@ -705,7 +699,7 @@ $vm-pad-x: 4rem;
   }
 
   .slide__speaker-avatar--placeholder {
-    background: $vm-cream;
+    background: var(--cream);
     display: inline-block;
   }
 
@@ -730,7 +724,7 @@ $vm-pad-x: 4rem;
   }
 
   .slide__footer {
-    border-top: 1px solid rgba($vm-ink, 0.1);
+    border-top: 1px solid var(--ink-12);
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
@@ -750,28 +744,28 @@ $vm-pad-x: 4rem;
 
   .slide__meta-label {
     align-items: center;
-    background: $vm-green;
+    background: var(--teal);
     border-radius: 7px;
-    color: $vm-white;
+    color: var(--white);
     display: inline-flex;
     height: 28px;
     padding: 0 0.75rem;
   }
 
   .slide__meta--duracion .slide__meta-label {
-    background: $vm-blue;
+    background: var(--blue);
   }
 
   .slide__meta-value {
-    color: rgba($vm-ink, 0.85);
+    color: var(--ink-85);
   }
 
   .carousel__btn {
     align-items: center;
-    background: $vm-white;
-    border: 2px solid $vm-blue;
+    background: var(--surface);
+    border: 2px solid var(--blue);
     border-radius: 50%;
-    color: $vm-blue;
+    color: var(--blue-ink);
     cursor: pointer;
     display: flex;
     font-size: var(--text-xl);
@@ -786,8 +780,8 @@ $vm-pad-x: 4rem;
     z-index: 2;
 
     &:hover:not([disabled]) {
-      background: $vm-blue;
-      color: $vm-white;
+      background: var(--blue);
+      color: var(--white);
     }
 
     &[disabled] {
@@ -814,7 +808,7 @@ $vm-pad-x: 4rem;
   }
 
   .carousel__dot {
-    background: rgba($vm-blue, 0.28);
+    background: rgba(57, 103, 209, 0.28);
     border: 0;
     border-radius: 999px;
     cursor: pointer;
@@ -824,16 +818,16 @@ $vm-pad-x: 4rem;
     width: 8px;
 
     &:hover {
-      background: rgba($vm-blue, 0.55);
+      background: rgba(57, 103, 209, 0.55);
     }
 
     &.is-active {
-      background: $vm-blue;
+      background: var(--blue);
       width: 26px;
     }
 
     &:focus-visible {
-      outline: 2px solid $vm-blue;
+      outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
   }
@@ -865,8 +859,8 @@ $vm-pad-x: 4rem;
 // ============================================================
 
 .view-meetup__footer-bar {
-  background: $vm-cream;
-  border-top: 3px solid $vm-ink;
+  background: var(--cream);
+  border-top: 3px solid var(--ink);
   width: 100%;
 
   .footer-bar__inner {
@@ -878,7 +872,7 @@ $vm-pad-x: 4rem;
   }
 
   a {
-    color: $vm-blue;
+    color: var(--blue-ink);
     font-size: var(--text-sm);
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -896,7 +890,7 @@ $vm-pad-x: 4rem;
 // ============================================================
 
 .view-meetup__content {
-  background: $vm-cream;
+  background: var(--cream);
   margin: 0 auto;
   max-width: $vm-container;
   padding: 0 $vm-pad-x 2rem;

@@ -1,5 +1,5 @@
 body {
-  background-color: #F6EEEC;
+  background-color: var(--cream);
 }
 
 h1 {
@@ -15,7 +15,7 @@ h2 {
 iframe {
   background:url(/images/loading.gif) center center no-repeat;
   background-size: 4em;
-  background-color: #F6F6F6;
+  background-color: var(--cream-deep);
   border: 0;
 }
 

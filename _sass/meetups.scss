@@ -1,12 +1,12 @@
 #meetups {
-  background-color: #F6EEEC;
+  background-color: var(--cream);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   width: 100%;
 
   header {
-    background-color: #3967D1;
+    background-color: var(--blue);
     border: 0 solid black;
     border-width: 2px 0;
     color: white;
@@ -20,7 +20,7 @@
     }
 
     h1 {
-      color: #FFC24D;
+      color: var(--amber);
       font-size: var(--text-4xl);
       font-weight: bold;
       margin-bottom: 0.8rem;
@@ -61,7 +61,7 @@
 
   .meetup-event__date_year {
     align-items: center;
-    background-color: #F6EEEC;
+    background-color: var(--cream);
     border-bottom: 2px solid #2851AE;
     display: flex;
     font-weight: bold;
@@ -97,7 +97,7 @@
       }
 
       &:not(:last-child) {
-        border-bottom: 1px solid #3967D1;
+        border-bottom: 1px solid var(--blue);
       }
 
       a {
@@ -118,7 +118,7 @@
         }
 
         &, &:active, &:visited, &:focus, &:hover {
-          color: #3967D1;
+          color: var(--blue-ink);
           text-decoration: none;
         }
 
