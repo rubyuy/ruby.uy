@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   {% include head.html %}
 
   <body>
@@ -8,8 +8,8 @@
     <main id="main">
       <article id="view-stats" class="view">
         <section>
-          <h2>Stats</h2>
-          <p class="stats-subtitle">The Ruby UY community in numbers</p>
+          <h2 data-i18n="stats_title">Stats</h2>
+          <p class="stats-subtitle" data-i18n="stats_subtitle">La comunidad Ruby UY en números</p>
         </section>
 
         {% comment %} Base data {% endcomment %}
@@ -48,34 +48,34 @@
         <section class="stats-stamps" data-reveal-stagger>
           <div class="stats-stamp stats-stamp--1" data-reveal>
             <div class="stats-stamp-num" data-count="{{ meetups.size }}">{{ meetups.size }}</div>
-            <div class="stats-stamp-label">Meetups</div>
+            <div class="stats-stamp-label" data-i18n="stats_stamp_meetups">Meetups</div>
           </div>
           <div class="stats-stamp stats-stamp--2" data-reveal>
             <div class="stats-stamp-num" data-count="{{ all_talks_count }}">{{ all_talks_count }}</div>
-            <div class="stats-stamp-label">Talks</div>
+            <div class="stats-stamp-label" data-i18n="stats_stamp_talks">Charlas</div>
           </div>
           <div class="stats-stamp stats-stamp--3" data-reveal>
             <div class="stats-stamp-num" data-count="{{ site.data.people.size }}">{{ site.data.people.size }}</div>
-            <div class="stats-stamp-label">Members</div>
+            <div class="stats-stamp-label" data-i18n="stats_stamp_members">Miembros</div>
           </div>
           <div class="stats-stamp stats-stamp--4" data-reveal>
             <div class="stats-stamp-num" data-count="{{ projects.size }}">{{ projects.size }}</div>
-            <div class="stats-stamp-label">Projects</div>
+            <div class="stats-stamp-label" data-i18n="stats_stamp_projects">Proyectos</div>
           </div>
           <div class="stats-stamp stats-stamp--5" data-reveal>
             <div class="stats-stamp-num" data-count="{{ total_stars }}">{{ total_stars }}</div>
-            <div class="stats-stamp-label">Stars</div>
+            <div class="stats-stamp-label" data-i18n="stats_stamp_stars">Estrellas</div>
           </div>
           <div class="stats-stamp stats-stamp--6" data-reveal>
             <div class="stats-stamp-num" data-count="{{ unique_authors.size }}">{{ unique_authors.size }}</div>
-            <div class="stats-stamp-label">Authors</div>
+            <div class="stats-stamp-label" data-i18n="stats_stamp_authors">Autores</div>
           </div>
         </section>
 
         <section data-reveal>
-          <h3>Meetups</h3>
+          <h3 data-i18n="stats_h_meetups">Meetups</h3>
 
-          <h4 class="stats-subheading">Per year — each square = one meetup</h4>
+          <h4 class="stats-subheading" data-i18n="stats_per_year_meetup">Por año — cada cuadrado es una meetup</h4>
           <div class="stats-visualcount">
             {% for year in meetups_by_year %}
               {% assign year_meetup_count = year.items.size %}
@@ -91,19 +91,19 @@
             {% endfor %}
           </div>
 
-          <h4 class="stats-subheading">Top hosts (by meetups)</h4>
+          <h4 class="stats-subheading" data-i18n="stats_top_hosts">Top hosts (por meetups)</h4>
           <ol class="stats-ranking">
             {% for host_group in top_hosts_by_meetups limit: 5 %}
               {% assign company = site.data.companies[host_group.name] %}
-              <li><strong>{{ company.name | default: host_group.name }}</strong> <span class="stats-value">{{ host_group.size }} meetups</span></li>
+              <li><strong>{{ company.name | default: host_group.name }}</strong> <span class="stats-value">{{ host_group.size }} <span data-i18n="stats_unit_meetups">meetups</span></span></li>
             {% endfor %}
           </ol>
         </section>
 
         <section data-reveal>
-          <h3>Talks</h3>
+          <h3 data-i18n="stats_h_talks">Charlas</h3>
 
-          <h4 class="stats-subheading">Per year — each dot = one talk</h4>
+          <h4 class="stats-subheading" data-i18n="stats_per_year_talk">Por año — cada punto es una charla</h4>
           <div class="stats-visualcount">
             {% for year in meetups_by_year %}
               {% assign year_talk_count = year.items | flat_map: "talks" | size %}
@@ -121,34 +121,34 @@
             {% endfor %}
           </div>
 
-          <h4 class="stats-subheading">Top hosting companies (by talks featured)</h4>
+          <h4 class="stats-subheading" data-i18n="stats_top_companies">Top empresas anfitrionas (por charlas)</h4>
           <ol class="stats-ranking">
             {% for host in top_hosts %}
               {% assign company = site.data.companies[host.name] %}
               <li>
-                <strong>{{ company.name | default: host.name }}</strong> 
-                <span class="stats-value">{{ host.size }} talks</span>
+                <strong>{{ company.name | default: host.name }}</strong>
+                <span class="stats-value">{{ host.size }} <span data-i18n="stats_unit_talks">charlas</span></span>
               </li>
             {% endfor %}
           </ol>
 
-          <h4 class="stats-subheading">Most active speakers</h4>
+          <h4 class="stats-subheading" data-i18n="stats_active_speakers">Speakers más activos</h4>
           <ol class="stats-ranking">
             {% for group in grouped_speakers %}
               {% assign person = site.data.people[group.name] %}
-              <li><strong>{{ person.name | default: group.name }}</strong> <span class="stats-value">{{ group.size }} talks</span></li>
+              <li><strong>{{ person.name | default: group.name }}</strong> <span class="stats-value">{{ group.size }} <span data-i18n="stats_unit_talks">charlas</span></span></li>
             {% endfor %}
           </ol>
         </section>
 
         <section data-reveal>
-          <h3>Projects</h3>
+          <h3 data-i18n="stats_h_projects">Proyectos</h3>
           <div class="stats-hero">
             <div class="stats-hero-number" data-count="{{ total_stars }}">{{ total_stars }}</div>
-            <div class="stats-hero-label">GitHub stars across our community's projects</div>
+            <div class="stats-hero-label" data-i18n="stats_hero_label">Estrellas de GitHub en los proyectos de la comunidad</div>
           </div>
 
-          <h4 class="stats-subheading">Top 5 by stars</h4>
+          <h4 class="stats-subheading" data-i18n="stats_top5_stars">Top 5 por estrellas</h4>
           <ol class="stats-ranking">
             {% for project in top_projects %}
               <li>
@@ -159,9 +159,9 @@
             {% endfor %}
           </ol>
 
-          <h4 class="stats-subheading">Top contributors (by Ruby/Rails project count)</h4>
+          <h4 class="stats-subheading" data-i18n="stats_top_contributors">Top contribuidores (por cantidad de proyectos Ruby/Rails)</h4>
           <table class="stats-table">
-            <thead><tr><th>Author</th><th>Projects</th><th>Total stars</th></tr></thead>
+            <thead><tr><th data-i18n="stats_th_author">Autor</th><th data-i18n="stats_th_projects">Proyectos</th><th data-i18n="stats_th_stars">Estrellas totales</th></tr></thead>
             <tbody>
               {% for contributor in top_contributors_by_count limit: 5 %}
                 <tr>
@@ -173,7 +173,7 @@
             </tbody>
           </table>
 
-          <h4 class="stats-subheading">Most popular topics</h4>
+          <h4 class="stats-subheading" data-i18n="stats_popular_topics">Temas más populares</h4>
           <div class="stats-topics">
             {% for entry in top_topics %}
               <span class="stats-topic">{{ entry.name }} <em>{{ entry.size }}</em></span>
@@ -182,22 +182,22 @@
         </section>
 
         <section data-reveal>
-          <h3>Here's your receipt</h3>
+          <h3 data-i18n="stats_receipt_title">Acá tenés tu recibo</h3>
           <div class="stats-receipt">
             <div class="stats-receipt-header">
               <div>RUBY UY</div>
-              <div>COMMUNITY RECEIPT</div>
-              <div>SINCE 2022 — {{ meetups.size }} EVENTS HOSTED</div>
+              <div data-i18n="stats_receipt_sub">RECIBO DE LA COMUNIDAD</div>
+              <div><span data-i18n="stats_receipt_since">DESDE 2022</span> — {{ meetups.size }} <span data-i18n="stats_receipt_events">EVENTOS REALIZADOS</span></div>
             </div>
-            <div class="stats-receipt-row"><span>Meetups hosted</span><span>{{ meetups.size }}</span></div>
-            <div class="stats-receipt-row"><span>Talks delivered</span><span>{{ all_talks_count }}</span></div>
-            <div class="stats-receipt-row"><span>Active members</span><span>{{ site.data.people.size }}</span></div>
-            <div class="stats-receipt-row"><span>Open source projects</span><span>{{ projects.size }}</span></div>
-            <div class="stats-receipt-row"><span>Total GitHub stars</span><span>{{ total_stars }}</span></div>
-            <div class="stats-receipt-row"><span>Unique authors</span><span>{{ unique_authors.size }}</span></div>
+            <div class="stats-receipt-row"><span data-i18n="stats_receipt_meetups">Meetups realizadas</span><span>{{ meetups.size }}</span></div>
+            <div class="stats-receipt-row"><span data-i18n="stats_receipt_talks">Charlas dadas</span><span>{{ all_talks_count }}</span></div>
+            <div class="stats-receipt-row"><span data-i18n="stats_receipt_members">Miembros activos</span><span>{{ site.data.people.size }}</span></div>
+            <div class="stats-receipt-row"><span data-i18n="stats_receipt_projects">Proyectos open source</span><span>{{ projects.size }}</span></div>
+            <div class="stats-receipt-row"><span data-i18n="stats_receipt_stars">Estrellas totales en GitHub</span><span>{{ total_stars }}</span></div>
+            <div class="stats-receipt-row"><span data-i18n="stats_receipt_authors">Autores únicos</span><span>{{ unique_authors.size }}</span></div>
             <div class="stats-receipt-divider" aria-hidden="true"></div>
-            <div class="stats-receipt-row stats-receipt-total"><span>TOTAL IMPACT</span><span>∞</span></div>
-            <div class="stats-receipt-footer">THANK YOU FOR BEING PART OF THE COMMUNITY</div>
+            <div class="stats-receipt-row stats-receipt-total"><span data-i18n="stats_receipt_total">IMPACTO TOTAL</span><span>∞</span></div>
+            <div class="stats-receipt-footer" data-i18n="stats_receipt_thanks">GRACIAS POR SER PARTE DE LA COMUNIDAD</div>
           </div>
         </section>
       </article>

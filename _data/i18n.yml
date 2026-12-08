@@ -1,0 +1,114 @@
+# UI string dictionary for the client-side language toggle (es default <-> en).
+# Keys map to [data-i18n]/[data-i18n-ph]/[data-i18n-al] hooks in the templates.
+# Only site-authored interface copy lives here — never community content
+# (talk titles, meetup data, project data stay in their original language).
+
+# --- Global nav ---
+nav_skip:        { es: "Saltar al contenido", en: "Skip to content" }
+nav_menu:        { es: "Menú", en: "Menu" }
+nav_menu_open:   { es: "Abrir menú", en: "Open menu" }
+nav_main:        { es: "Navegación principal", en: "Main navigation" }
+nav_home_aria:   { es: "Ruby UY — Inicio", en: "Ruby UY — Home" }
+nav_meetups:     { es: "Meetups", en: "Meetups" }
+nav_talks:       { es: "Charlas", en: "Talks" }
+nav_community:   { es: "Comunidad", en: "Community" }
+nav_stats:       { es: "Stats", en: "Stats" }
+nav_firsttime:   { es: "Primera vez", en: "First time" }
+next_meetup_cta: { es: "Próxima meetup", en: "Next meetup" }
+lang_toggle:     { es: "Cambiar idioma", en: "Change language" }
+
+# --- Home hero ---
+hero_line1:  { es: "Comunidad", en: "Community" }
+hero_line2:  { es: "Ruby en", en: "Ruby in" }
+hero_line3:  { es: "Uruguay", en: "Uruguay" }
+hero_bepart: { es: "Sé parte_", en: "Join in_" }
+hero_follow: { es: "Seguinos", en: "Follow us" }
+hero_explore: { es: "Explorá", en: "Explore" }
+
+# --- Home: past editions ---
+meetups_title:  { es: "EDICIONES PASADAS", en: "PAST EDITIONS" }
+meetups_lead:   { es: "Conocé el contenido de las ediciones pasadas.", en: "Browse the content from past editions." }
+meetups_search: { es: "Buscar entre todas las charlas", en: "Search all talks" }
+
+# --- Next meetup block ---
+nm_bepart: { es: "Podés ser parte de la próxima meetup!", en: "You can be part of the next meetup!" }
+
+# --- Talks ---
+talks_title:     { es: "Charlas", en: "Talks" }
+talks_subtitle:  { es: "Todas las charlas que pasaron por la comunidad, buscables por título, speaker o tema.", en: "All the talks from the community, searchable by title, speaker or topic." }
+talks_search_ph: { es: "Buscar charla o speaker...", en: "Search talk or speaker..." }
+talks_word:      { es: "charlas", en: "talks" }
+talks_of:        { es: "de", en: "of" }
+
+# --- Community ---
+community_title:      { es: "Comunidad", en: "Community" }
+community_subtitle:   { es: "Proyectos open source de Ruby & Rails hechos por nuestra comunidad", en: "Ruby & Rails open source projects built by our community" }
+community_search_ph:  { es: "Buscar proyecto o autor...", en: "Search project or author..." }
+community_sort_stars: { es: "Por estrellas", en: "By stars" }
+community_sort_author: { es: "Por autor", en: "By author" }
+community_sort_az:    { es: "A–Z", en: "A–Z" }
+community_updated:    { es: "Última actualización:", en: "Last updated:" }
+
+# --- Footer ---
+footer_search: { es: "Buscar charlas", en: "Search talks" }
+
+# --- 404 ---
+nf_title:     { es: "Esta página se perdió", en: "This page got lost" }
+nf_text:      { es: "La página que buscás no existe o fue movida.", en: "The page you're looking for doesn't exist or was moved." }
+nf_shortcuts: { es: "Atajos", en: "Shortcuts" }
+nf_home:      { es: "Inicio", en: "Home" }
+
+# --- Stats ---
+stats_title:            { es: "Stats", en: "Stats" }
+stats_subtitle:         { es: "La comunidad Ruby UY en números", en: "The Ruby UY community in numbers" }
+stats_h_meetups:        { es: "Meetups", en: "Meetups" }
+stats_h_talks:          { es: "Charlas", en: "Talks" }
+stats_h_projects:       { es: "Proyectos", en: "Projects" }
+stats_stamp_meetups:    { es: "Meetups", en: "Meetups" }
+stats_stamp_talks:      { es: "Charlas", en: "Talks" }
+stats_stamp_members:    { es: "Miembros", en: "Members" }
+stats_stamp_projects:   { es: "Proyectos", en: "Projects" }
+stats_stamp_stars:      { es: "Estrellas", en: "Stars" }
+stats_stamp_authors:    { es: "Autores", en: "Authors" }
+stats_per_year_meetup:  { es: "Por año — cada cuadrado es una meetup", en: "Per year — each square = one meetup" }
+stats_top_hosts:        { es: "Top hosts (por meetups)", en: "Top hosts (by meetups)" }
+stats_per_year_talk:    { es: "Por año — cada punto es una charla", en: "Per year — each dot = one talk" }
+stats_top_companies:    { es: "Top empresas anfitrionas (por charlas)", en: "Top hosting companies (by talks featured)" }
+stats_active_speakers:  { es: "Speakers más activos", en: "Most active speakers" }
+stats_hero_label:       { es: "Estrellas de GitHub en los proyectos de la comunidad", en: "GitHub stars across our community's projects" }
+stats_top5_stars:       { es: "Top 5 por estrellas", en: "Top 5 by stars" }
+stats_top_contributors: { es: "Top contribuidores (por cantidad de proyectos Ruby/Rails)", en: "Top contributors (by Ruby/Rails project count)" }
+stats_th_author:        { es: "Autor", en: "Author" }
+stats_th_projects:      { es: "Proyectos", en: "Projects" }
+stats_th_stars:         { es: "Estrellas totales", en: "Total stars" }
+stats_popular_topics:   { es: "Temas más populares", en: "Most popular topics" }
+stats_unit_meetups:     { es: "meetups", en: "meetups" }
+stats_unit_talks:       { es: "charlas", en: "talks" }
+stats_receipt_since:    { es: "DESDE 2022", en: "SINCE 2022" }
+stats_receipt_events:   { es: "EVENTOS REALIZADOS", en: "EVENTS HOSTED" }
+stats_receipt_title:    { es: "Acá tenés tu recibo", en: "Here's your receipt" }
+stats_receipt_sub:      { es: "RECIBO DE LA COMUNIDAD", en: "COMMUNITY RECEIPT" }
+stats_receipt_meetups:  { es: "Meetups realizadas", en: "Meetups hosted" }
+stats_receipt_talks:    { es: "Charlas dadas", en: "Talks delivered" }
+stats_receipt_members:  { es: "Miembros activos", en: "Active members" }
+stats_receipt_projects: { es: "Proyectos open source", en: "Open source projects" }
+stats_receipt_stars:    { es: "Estrellas totales en GitHub", en: "Total GitHub stars" }
+stats_receipt_authors:  { es: "Autores únicos", en: "Unique authors" }
+stats_receipt_total:    { es: "IMPACTO TOTAL", en: "TOTAL IMPACT" }
+stats_receipt_thanks:   { es: "GRACIAS POR SER PARTE DE LA COMUNIDAD", en: "THANK YOU FOR BEING PART OF THE COMMUNITY" }
+
+# --- Primera vez (FAQ) ---
+pv_title:    { es: "¿Es tu primera meetup?", en: "Is it your first meetup?" }
+pv_subtitle: { es: "Todo lo que necesitás saber antes de venir", en: "Everything you need to know before coming" }
+pv_q1: { es: "¿Tengo que saber Ruby?", en: "Do I need to know Ruby?" }
+pv_a1: { es: "No necesariamente, pero las charlas suelen ser técnicas y orientadas a desarrolladores.", en: "Not necessarily, but talks tend to be technical and developer-oriented." }
+pv_q2: { es: "¿Es gratis?", en: "Is it free?" }
+pv_a2: { es: "Sí, completamente gratis y te anotás en meetup.com.", en: "Yes, completely free — you sign up on meetup.com." }
+pv_q3: { es: "¿En qué idioma son las charlas?", en: "What language are the talks in?" }
+pv_a3: { es: "En español. A veces hay charlas en inglés, pero siempre se aclara con anticipación.", en: "In Spanish. Occasionally there are talks in English, but it's always announced in advance." }
+pv_q4: { es: "¿Puedo ir solo/a?", en: "Can I go on my own?" }
+pv_a4: { es: "¡Sí! La comunidad es abierta y amigable, no hace falta conocer a nadie de antemano.", en: "Yes! The community is open and friendly — you don't need to know anyone beforehand." }
+pv_q5: { es: "¿Hay comida?", en: "Is there food?" }
+pv_a5: { es: "Sí. La empresa que hostea la meetup ofrece comida y bebidas.", en: "Yes. The company hosting the meetup provides food and drinks." }
+pv_q6: { es: "¿A qué hora conviene llegar?", en: "What time should I arrive?" }
+pv_a6: { es: "Las meetups arrancan puntual a las 19 hs.", en: "Meetups start on time at 7 pm." }
