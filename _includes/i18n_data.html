@@ -1,1 +1,1 @@
-<script>window.__I18N = {{ site.data.i18n | jsonify }};</script>
+<script>window.__I18N = {{ site.data.i18n | jsonify | replace: '</', '<\/' }};</script>

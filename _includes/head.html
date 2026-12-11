@@ -5,10 +5,12 @@
   <script>
     document.documentElement.classList.add('js');
     // Set <html lang> from the stored UI language before paint to avoid a flash.
-    try {
-      var __lang = localStorage.getItem('lang');
-      document.documentElement.setAttribute('lang', __lang === 'en' ? 'en' : 'es');
-    } catch (e) { /* storage unavailable — default 'es' from the layout stands */ }
+    (function () {
+      try {
+        var lang = localStorage.getItem('lang');
+        document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'es');
+      } catch (e) { /* storage unavailable — default 'es' from the layout stands */ }
+    })();
     // Safety net: if motion.js never loads, show every [data-reveal] block on load.
     window.addEventListener('load', function () {
       if (window.__piMotionReady) return;
