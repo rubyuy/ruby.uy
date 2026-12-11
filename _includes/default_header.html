@@ -2,9 +2,9 @@
   <div class="hero__inner">
     <div class="hero__text">
       <h1 class="hero__title">
-        <span class="hero__title-line">Comunidad</span>
-        <span class="hero__title-line">Ruby en</span>
-        <span class="hero__title-line">Uruguay</span>
+        <span class="hero__title-line" data-i18n="hero_line1">Comunidad</span>
+        <span class="hero__title-line" data-i18n="hero_line2">Ruby en</span>
+        <span class="hero__title-line" data-i18n="hero_line3">Uruguay</span>
       </h1>
     </div>
 
@@ -15,12 +15,12 @@
 
   <div class="hero__band" id="about">
     <div class="hero__band-lead">
-      <h2>Sé parte_</h2>
+      <h2 data-i18n="hero_bepart">Sé parte_</h2>
     </div>
 
     <div class="hero__band-links">
       <div class="hero__link-group">
-        <span class="hero__link-label">Seguinos</span>
+        <span class="hero__link-label" data-i18n="hero_follow">Seguinos</span>
         <ul class="hero__pill-list">
           {% for service in site.data.socials %}
             <li>
@@ -34,23 +34,23 @@
       </div>
 
       <div class="hero__link-group">
-        <span class="hero__link-label">Explorá</span>
+        <span class="hero__link-label" data-i18n="hero_explore">Explorá</span>
         <ul class="hero__pill-list">
           <li>
             <a class="hero__pill" href="/community">
-              Community
+              <span data-i18n="nav_community">Community</span>
               <img src="/assets/images/arrow.svg" width="20" height="18" alt="" aria-hidden="true">
             </a>
           </li>
           <li>
             <a class="hero__pill" href="/primera-vez/">
-              Primera vez
+              <span data-i18n="nav_firsttime">Primera vez</span>
               <img src="/assets/images/arrow.svg" width="20" height="18" alt="" aria-hidden="true">
             </a>
           </li>
           <li>
             <a class="hero__pill" href="/stats">
-              Stats
+              <span data-i18n="nav_stats">Stats</span>
               <img src="/assets/images/arrow.svg" width="20" height="18" alt="" aria-hidden="true">
             </a>
           </li>

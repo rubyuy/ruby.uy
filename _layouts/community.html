@@ -8,20 +8,20 @@
     <main id="main">
       <article id="view-community" class="view">
         <section data-reveal>
-          <h2>Community</h2>
-          <p class="community-subtitle">Ruby & Rails open source projects built by our community</p>
+          <h2 data-i18n="community_title">Comunidad</h2>
+          <p class="community-subtitle" data-i18n="community_subtitle">Proyectos open source de Ruby & Rails hechos por nuestra comunidad</p>
 
           <div class="community-controls">
-            <input type="search" id="community-search" class="community-search" placeholder="Search project or author..." autocomplete="off">
+            <input type="search" id="community-search" class="community-search" placeholder="Buscar proyecto o autor..." data-i18n-ph="community_search_ph" autocomplete="off">
 
             <div class="community-sort">
-              <button class="sort-btn active" data-sort="stars">By stars</button>
-              <button class="sort-btn" data-sort="user">By author</button>
-              <button class="sort-btn" data-sort="name">A–Z</button>
+              <button class="sort-btn active" data-sort="stars" data-i18n="community_sort_stars">Por estrellas</button>
+              <button class="sort-btn" data-sort="user" data-i18n="community_sort_author">Por autor</button>
+              <button class="sort-btn" data-sort="name" data-i18n="community_sort_az">A–Z</button>
             </div>
           </div>
 
-          <p class="community-updated">Last updated: {{ site.data.community.last_updated | date: "%B %-d, %Y" }}</p>
+          <p class="community-updated"><span data-i18n="community_updated">Última actualización:</span> {{ site.data.community.last_updated | date: "%B %-d, %Y" }}</p>
         </section>
 
         <section id="community-list" data-reveal-stagger>

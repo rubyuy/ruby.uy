@@ -171,6 +171,37 @@
   }
 }
 
+// --- Language toggle -------------------------------------------------------
+
+.site-nav__lang {
+  align-items: center;
+  background: transparent;
+  border: 2px solid var(--white);
+  border-radius: var(--radius-pill);
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  flex: none;
+  font: 700 var(--text-2xs)/1 var(--font-display);
+  gap: 0.4rem;
+  letter-spacing: 0.1em;
+  padding: 0.5rem 0.75rem;
+  transition:
+    background var(--dur-1) ease,
+    transform var(--dur-1) ease;
+
+  .site-nav__lang-icon {
+    display: block;
+    flex: none;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+  }
+}
+
 // --- Mobile toggle ---------------------------------------------------------
 
 .site-nav__toggle {
@@ -255,6 +286,11 @@
 
       &::after { display: none; }
     }
+  }
+
+  .site-nav__lang {
+    align-self: flex-start;
+    margin-top: 1rem;
   }
 
   .site-nav__cta {
