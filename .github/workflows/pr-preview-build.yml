@@ -1,0 +1,46 @@
+name: Build PR preview
+
+# Runs with the default read-only token and NO secrets, so it is safe to build
+# untrusted fork code here. The built site is handed to pr-preview-deploy.yml,
+# which never checks out fork code but does hold the Cloudflare secrets.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          # Latest 3.2.x: ubuntu-latest (now 26.04) only ships the newest patch
+          # of each series, so pinning 3.2.2 via .ruby-version breaks the build.
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Build the website
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - name: Save PR metadata
+        run: |
+          mkdir -p pr-meta
+          echo "${{ github.event.pull_request.number }}" > pr-meta/number
+          echo "${{ github.event.pull_request.head.ref }}" > pr-meta/head_ref
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-preview
+          path: |
+            _site
+            pr-meta
